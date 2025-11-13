@@ -1,0 +1,1877 @@
+<!DOCTYPE html>
+<html lang="vi" class="">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hành Trình Tiết Kiệm</title>
+    <!--
+        PWA (Progressive Web App) Manifest - Cho phép cài đặt và offline
+    -->
+    <link rel="manifest" href="data:application/json;base64,ew0KICAibmFtZSI6ICJIw6BuaCBUcsOsbmggVGlldCBLaWVtIiwNCiAgInNob3J0X25hbWUiOiAiVGh1IFRhbSIsDQogICJzdGFydF91cmwiOiAiLiIsDQogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLA0KICAiYmFja2dyb3VuZF9jb2xvciI6ICIjZmVlZWVlIiwNCiAgInRoZW1lX2NvbG9yIjogIiM0ZjQ2ZTYiLA0KICAiaWNvbnMiOiBbDQogICAgew0KICAgICAgInNyYyI6ICJodHRwczovL3BsYWNlaG9sZC5jby8xOTJ4MTkyLzRmNDZlNi9mZmZmZmY/dGV4dD0lRTIlOUQlQTIlRTIlOUQlQTIlRUYlQkYlODIiLA0KICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwNCiAgICAgICJzaXplcyI6ICIxOTJ4MTkyIg0KICAgIH0sDQogICAgew0KICAgICAgInNyYyI6ICJodHRwczovL3BsYWNlaG9sZC5jby81MTJ4NTEyLzRmNDZlNi9mZmZmZmY/dGV4dD0lRTIlOUQlQTIlRTIlOUQlQTIlRUYlQkYlODIiLA0KICAgICAgInR5cGUiOiAiaW1hZ2UvcG5nIiwNCiAgICAgICJzaXplcyI6ICI1MTJ4NTEyIg0KICAgIH0NCiAgXQ0KfQ==">
+    <meta name="theme-color" content="#4f46e6">
+    <!-- Hết PWA -->
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- IonIcons -->
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+    <!-- Font Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Ẩn thanh cuộn */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none; /* IE and Edge */
+            scrollbar-width: none; /* Firefox */
+        }
+
+        /* Hiệu ứng trang */
+        .page {
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hiệu ứng cổ vũ */
+        .encouragement-quote {
+            animation: pulse-fade 5s infinite ease-in-out;
+        }
+        @keyframes pulse-fade {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* Thử thách bị khóa */
+        .challenge-locked {
+            filter: blur(1px);
+            opacity: 0.6;
+        }
+        
+        /* Modal Pháo giấy/Chúc mừng */
+        .celebration-modal-content {
+            animation: modal-pop 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+        @keyframes modal-pop {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* CSS cho Toggle Switch (Sáng/Tối) */
+        .toggle-dot {
+            transition: transform 0.3s ease-in-out;
+        }
+        .toggle-checkbox:checked + .toggle-label {
+            background-color: #4F46E5; /* indigo-600 */
+        }
+        .toggle-checkbox:checked + .toggle-label .toggle-dot {
+            transform: translateX(100%);
+        }
+
+        /* CSS cho Lịch (Nâng cấp) */
+        .calendar-day {
+            transition: background-color 0.2s ease;
+            min-height: 100px; /* Tăng chiều cao ô ngày */
+            flex-direction: column;
+            align-items: flex-start;
+            padding: 4px;
+        }
+        .calendar-day.other-month {
+            opacity: 0.4;
+        }
+        .calendar-day.today {
+            background-color: #f0f0f0;
+            dark:bg-gray-700;
+        }
+        .calendar-day .day-number {
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        .calendar-day.today .day-number {
+            color: #4F46E5;
+            font-weight: 700;
+        }
+        .calendar-event-item {
+            font-size: 0.75rem; /* 12px */
+            line-height: 1rem; /* 16px */
+            background-color: #e0e7ff; /* indigo-100 */
+            dark:bg-indigo-800;
+            border-radius: 4px;
+            padding: 0 4px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+        .calendar-event-item ion-icon {
+            font-size: 0.875rem; /* 14px */
+            margin-right: 2px;
+            flex-shrink: 0;
+        }
+
+        /* Hiệu ứng nhấp nháy cho deadline */
+        .deadline-urgent {
+            animation: pulse-red 1.5s infinite;
+        }
+        @keyframes pulse-red {
+            0%, 100% { color: #DC2626; /* red-600 */ }
+            50% { color: #F87171; /* red-400 */ }
+        }
+
+        /* Placeholder icon */
+        .icon-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 1rem;
+        }
+        
+        /* Hiệu ứng cho khung rank */
+        .rank-box {
+            animation: shimmer-bg 3s infinite linear;
+        }
+        @keyframes shimmer-bg {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+        .rank-icon-animate {
+            animation: rank-pop 0.5s ease-out;
+        }
+        @keyframes rank-pop {
+            0% { transform: scale(0.5); opacity: 0; }
+            80% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+        
+        /* CSS cho Icon-Picker (Mới) */
+        .icon-picker-button {
+            transition: all 0.2s ease;
+            border: 2px solid transparent;
+        }
+        .icon-picker-button.selected {
+            background-color: #c7d2fe; /* indigo-200 */
+            dark:bg-indigo-700;
+            border-color: #4F46E5; /* indigo-600 */
+            transform: scale(1.1);
+        }
+
+    </style>
+</head>
+
+<body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+
+    <!-- Container chính (Mô phỏng 1 chiếc điện thoại) -->
+    <div class="max-w-lg mx-auto min-h-screen bg-white dark:bg-gray-800 shadow-2xl flex flex-col relative overflow-hidden">
+
+        <!-- Vùng nội dung (có thể cuộn) -->
+        <main class="flex-grow pb-20 no-scrollbar overflow-y-auto">
+            
+            <!-- 
+                TRANG 1: CÀI ĐẶT QUỸ (Mặc định)
+            -->
+            <div id="page-setup" class="page p-6">
+                <!-- Vùng hiển thị khi đang có quỹ -->
+                <div id="goal-active-blocker" class="hidden text-center p-8 bg-indigo-100 dark:bg-indigo-900 rounded-lg">
+                    <div class="icon-placeholder bg-indigo-500 text-white animate-pulse">
+                        <ion-icon name="hourglass-outline" class="text-5xl"></ion-icon>
+                    </div>
+                    <h2 class="text-xl font-bold text-indigo-700 dark:text-indigo-300">Bạn đang trong hành trình!</h2>
+                    <p class="mt-2 text-gray-600 dark:text-gray-400">Bạn phải hoàn thành hoặc hủy quỹ hiện tại trước khi tạo quỹ mới.</p>
+                    <p class="mt-1 text-sm">Hãy vào trang <strong id="goto-progress-from-blocker" class="cursor-pointer text-indigo-500">Tiến Độ</strong> hoặc <strong id="goto-challenges-from-blocker" class="cursor-pointer text-indigo-500">Thử Thách</strong> để tiếp tục.</p>
+                    <button id="cancel-goal-button" class="mt-6 bg-red-500 hover:bg-red-600 text-white font-bold py-2 px-4 rounded-lg transition-transform transform hover:scale-105">
+                        Hủy Quỹ Hiện Tại
+                    </button>
+                </div>
+
+                <!-- Form tạo quỹ -->
+                <form id="setup-form" class="space-y-6">
+                    <h1 class="text-3xl font-bold text-center text-indigo-600 dark:text-indigo-400">Tạo Quỹ Mới</h1>
+                    
+                    <div>
+                        <label for="targetAmount" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Số tiền cần tiết kiệm (VNĐ)</label>
+                        <div class="relative">
+                            <input type="text" id="targetAmount" placeholder="Ví dụ: 5.000.000" required inputmode="numeric"
+                                class="mt-1 block w-full px-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 transition text-gray-900 dark:text-white">
+                            <span class="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">VNĐ</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="endDate" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Ngày kết thúc</label>
+                        <div class="relative mt-1">
+                             <input type="date" id="endDate" required
+                                class="block w-full pl-10 pr-4 py-3 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 transition appearance-none">
+                             <ion-icon name="calendar-outline" class="absolute left-3 top-1/2 -translate-y-1/2 text-lg text-gray-400 pointer-events-none"></ion-icon>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between">
+                        <span class="flex flex-col">
+                            <span class="text-sm font-medium text-gray-700 dark:text-gray-300">Lặp lại quỹ này?</span>
+                            <span class="text-xs text-gray-500">Tự động tạo lại khi hoàn thành.</span>
+                        </span>
+                        <input type="checkbox" id="repeatGoal" class="h-5 w-5 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                    </div>
+
+                    <button type="submit" id="start-goal-button"
+                        class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50">
+                        Bắt đầu Hành Trình!
+                        <span class="ml-2">🚀</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- 
+                TRANG 2: TIẾN ĐỘ
+            -->
+            <div id="page-progress" class="page p-6 hidden">
+                <div id="progress-content" class="hidden text-center">
+                    <h1 class="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-6">Tiến Độ Của Bạn</h1>
+                    
+                    <div class="relative w-64 h-64 mx-auto mb-6">
+                        <svg class="w-full h-full" viewBox="0 0 100 100">
+                            <circle cx="50" cy="50" r="45"
+                                class="stroke-current text-gray-200 dark:text-gray-700"
+                                stroke-width="10" fill="transparent"></circle>
+                            <circle id="progress-circle" cx="50" cy="50" r="45"
+                                class="stroke-current text-indigo-500"
+                                stroke-width="10" fill="transparent"
+                                transform="rotate(-90 50 50)"
+                                stroke-dasharray="282.74"
+                                stroke-dashoffset="282.74"
+                                stroke-linecap="round"
+                                style="transition: stroke-dashoffset 0.8s ease-out;"></circle>
+                            <text id="progress-text" x="50" y="50"
+                                class="text-3xl font-bold fill-current text-indigo-600 dark:text-indigo-400"
+                                text-anchor="middle" dy=".3em">0%</text>
+                        </svg>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <p class="text-lg">Đã tiết kiệm</p>
+                        <p class="text-3xl font-bold text-green-500">
+                            <span id="current-amount-display">0</span> / <span id="target-amount-display">0</span> VNĐ
+                        </p>
+                        <div id="main-countdown" class="mt-2 text-lg font-medium text-gray-600 dark:text-gray-300">
+                            <span>-- ngày --:--:--</span>
+                        </div>
+                    </div>
+                    
+                    <div id="upcoming-reminders-section" class="mb-6 text-left hidden">
+                        <h3 class="text-lg font-semibold text-yellow-600 dark:text-yellow-400 mb-2">Sự kiện sắp tới</h3>
+                        <div id="upcoming-reminders-list" class="space-y-2">
+                            <!-- JS chèn nội dung -->
+                        </div>
+                    </div>
+
+                    <div class="bg-indigo-50 dark:bg-gray-700 p-4 rounded-lg shadow-inner encouragement-quote">
+                        <p id="encouragement-quote" class="text-lg italic text-indigo-800 dark:text-indigo-200">
+                            "Mỗi bước nhỏ hôm nay là một bước tiến lớn cho ngày mai!"
+                        </S>
+                    </div>
+
+                    <button id="goto-challenges-from-progress" class="mt-8 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition-transform transform hover:scale-105">
+                        Thực hiện thử thách!
+                        <span class="ml-2">💪</span>
+                    </button>
+                </div>
+                <!-- Hiển thị khi chưa có quỹ -->
+                <div id="no-goal-progress" class="text-center p-10">
+                    <div class="icon-placeholder bg-gray-200 text-gray-500 opacity-50">
+                        <ion-icon name="archive-outline" class="text-5xl"></ion-icon>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-500">Chưa có quỹ nào</h2>
+                    <p class="mt-2 text-gray-400">Hãy bắt đầu tạo một quỹ tiết kiệm mới tại trang "Tạo Quỹ".</p>
+                    <button id="goto-setup-from-progress" class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-transform transform hover:scale-105">
+                        Tới trang Tạo Quỹ
+                    </button>
+                </div>
+            </div>
+
+            <!-- 
+                TRANG 3: THỬ THÁCH
+            -->
+            <div id="page-challenges" class="page p-6 hidden">
+                <div id="challenges-content" class="hidden">
+                    <h1 class="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-6">Thử Thách Tiết Kiệm</h1>
+                    
+                    <div class="mb-8">
+                        <h2 class="text-xl font-semibold mb-3">Thử thách tiếp theo</h2>
+                        <div id="current-challenge-box" 
+                             class="bg-white dark:bg-gray-700 rounded-lg shadow-lg p-5 border-l-4 border-green-500 transition-all duration-300">
+                            <p class="text-lg font-medium">Bạn đã hoàn thành tất cả! Chờ quỹ mới nhé!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h2 class="text-xl font-semibold mb-3">Đã hoàn thành</h2>
+                        <div id="completed-challenges-history" class="space-y-2">
+                            <p class="text-gray-500 dark:text-gray-400 italic">Chưa hoàn thành thử thách nào...</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-xl font-semibold mb-3">Sắp tới</h2>
+                        <div id="upcoming-challenges-list" class="space-y-2">
+                             <p class="text-gray-500 dark:text-gray-400 italic">Không còn thử thách nào...</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Hiển thị khi chưa có quỹ -->
+                <div id="no-goal-challenges" class="text-center p-10">
+                    <div class="icon-placeholder bg-gray-200 text-gray-500 opacity-50">
+                         <ion-icon name="archive-outline" class="text-5xl"></ion-icon>
+                    </div>
+                    <h2 class="text-xl font-bold text-gray-500">Chưa có quỹ nào</h2>
+                    <p class="mt-2 text-gray-400">Tạo quỹ để nhận các thử thách tiết kiệm nhé!</p>
+                    <button id="goto-setup-from-challenges" class="mt-6 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg transition-transform transform hover:scale-105">
+                        Tới trang Tạo Quỹ
+                    </button>
+                </div>
+            </div>
+
+            <!-- 
+                TRANG 4: CHUỖI
+            -->
+            <div id="page-streak" class="page p-6 hidden">
+                <h1 class="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-6 text-center">Chuỗi Động Lực</h1>
+                
+                <p class="text-center text-gray-600 dark:text-gray-400 mb-8">
+                    Hãy giữ lửa mỗi ngày bằng cách nhấn nút. Đừng để ngọn lửa tắt!
+                </p>
+
+                <!-- Khung Rank -->
+                <div id="rank-box" 
+                     class="rank-box p-8 rounded-xl shadow-xl text-white dark:text-gray-900 text-center relative overflow-hidden bg-gray-700" 
+                     style="background: linear-gradient(135deg, var(--tw-color-from) 0%, var(--tw-color-to) 100%); --tw-color-from: #6b7280; --tw-color-to: #4b5563;">
+                    
+                    <div class="relative z-10">
+                        <div id="rank-icon-container" class="mb-4">
+                            <ion-icon name="sparkles-outline" class="text-8xl"></ion-icon>
+                        </div>
+                        <h2 id="rank-name" class="text-3xl font-bold uppercase tracking-wider">Chưa có</h2>
+                        <p class="text-xl font-light opacity-80">Rank Hiện Tại</p>
+                        
+                        <div class="my-6">
+                            <span id="streak-count" class="text-7xl font-bold">0</span>
+                            <span class="text-3xl font-medium">ngày</span>
+                        </div>
+                        
+                        <p id="rank-progress" class="text-sm font-medium">Chuỗi tiếp theo: 1 ngày</p>
+                    </div>
+                </div>
+
+                <!-- Nút Giữ Chuỗi -->
+                <button id="streak-button"
+                        class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-4 px-6 rounded-lg shadow-lg transition-all duration-300 transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-opacity-50 mt-10 text-xl
+                               disabled:bg-gray-400 disabled:dark:bg-gray-600 disabled:transform-none disabled:shadow-none disabled:cursor-not-allowed">
+                    <ion-icon name="flame" class="mr-2"></ion-icon>
+                    Giữ Chuỗi!
+                </button>
+            </div>
+
+            <!-- 
+                TRANG 5: THỜI KHÓA BIỂU (Nâng cấp)
+            -->
+            <div id="page-calendar" class="page p-6 hidden">
+                <h1 class="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-6">Thời Khóa Biểu</h1>
+                
+                <!-- Điều khiển Lịch -->
+                <div class="flex justify-between items-center mb-4">
+                    <button id="prev-month-btn" class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <ion-icon name="chevron-back-outline" class="text-2xl"></ion-icon>
+                    </button>
+                    <h2 id="calendar-month-year" class="text-xl font-semibold">Tháng 11, 2025</h2>
+                    <button id="next-month-btn" class="p-2 rounded-lg hover:bg-gray-200 dark:hover:bg-gray-700">
+                        <ion-icon name="chevron-forward-outline" class="text-2xl"></ion-icon>
+                    </button>
+                </div>
+
+                <!-- Lưới Lịch -->
+                <div class="grid grid-cols-7 gap-1 text-center font-medium mb-4 text-xs">
+                    <div class="text-red-500">CN</div>
+                    <div>T2</div>
+                    <div>T3</div>
+                    <div>T4</div>
+                    <div>T5</div>
+                    <div>T6</div>
+                    <div>T7</div>
+                </div>
+                <div id="calendar-grid" class="grid grid-cols-7 gap-1">
+                    <!-- JS sẽ tạo các ngày ở đây -->
+                </div>
+            </div>
+
+            <!-- 
+                TRANG 6: CÀI ĐẶT
+            -->
+            <div id="page-settings" class="page p-6 hidden">
+                <h1 class="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-8">Cài Đặt</h1>
+                
+                <div class="space-y-6">
+                    <!-- Chế độ Sáng/Tối -->
+                    <div class="flex items-center justify-between bg-white dark:bg-gray-700 p-4 rounded-lg shadow">
+                        <span class="flex items-center">
+                            <ion-icon name="moon-outline" class="text-xl mr-3 dark:text-yellow-300"></ion-icon>
+                            <span class="text-lg font-medium">Chế độ tối</span>
+                        </span>
+                        <label for="dark-mode-toggle" class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="dark-mode-toggle" class="sr-only toggle-checkbox">
+                            <div class="toggle-label w-11 h-6 bg-gray-200 dark:bg-gray-600 rounded-full transition-colors duration-300">
+                                <div class="toggle-dot w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-300"></div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- Linh tinh 1: Thông báo (Giao diện) -->
+                    <div class="flex items-center justify-between bg-white dark:bg-gray-700 p-4 rounded-lg shadow">
+                        <span class="flex items-center">
+                            <ion-icon name="notifications-outline" class="text-xl mr-3 text-blue-500"></ion-icon>
+                            <span class="text-lg font-medium">Bật thông báo</span>
+                        </span>
+                        <label for="notifications-toggle" class="relative inline-flex items-center cursor-pointer">
+                            <input type="checkbox" id="notifications-toggle" class="sr-only toggle-checkbox" checked>
+                            <div class="toggle-label w-11 h-6 bg-gray-200 rounded-full transition-colors duration-300">
+                                <div class="toggle-dot w-5 h-5 bg-white rounded-full shadow-md transform transition-transform duration-300"></div>
+                            </div>
+                        </label>
+                    </div>
+                    
+                    <!-- Linh tinh 2: Xóa dữ liệu -->
+                    <div class="bg-white dark:bg-gray-700 p-4 rounded-lg shadow mt-8 border border-red-500/50">
+                        <h3 class="text-lg font-semibold text-red-600 dark:text-red-400">Khu vực nguy hiểm</h3>
+                        <p class="text-sm text-gray-600 dark:text-gray-300 mt-1 mb-4">
+                            Hành động này sẽ xóa toàn bộ lịch sử và quỹ tiết kiệm của bạn.
+                        </d>
+                        <button id="reset-data-button" class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg">
+                            Xóa Toàn Bộ Dữ Liệu
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+        </main>
+
+        <!-- Thanh điều hướng dưới cùng (6 nút) -->
+        <nav class="fixed bottom-0 left-0 right-0 max-w-lg mx-auto bg-white dark:bg-gray-800 border-t dark:border-gray-700 shadow-inner z-20">
+            <div class="flex justify-around items-center h-16">
+                <!-- Nút 1: Tạo Quỹ -->
+                <button class="nav-btn p-3" data-page="page-setup">
+                    <ion-icon name="add-circle-outline" class="text-3xl text-indigo-600 dark:text-indigo-400"></ion-icon>
+                </button>
+                <!-- Nút 2: Tiến Độ -->
+                <button class="nav-btn p-3" data-page="page-progress">
+                    <ion-icon name="ellipse-outline" class="text-3xl text-gray-500 dark:text-gray-400"></ion-icon>
+                </button>
+                <!-- Nút 3: Thử Thách -->
+                <button class="nav-btn p-3" data-page="page-challenges">
+                    <ion-icon name="golf-outline" class="text-3xl text-gray-500 dark:text-gray-400"></ion-icon>
+                </button>
+                <!-- Nút 4: Chuỗi -->
+                <button class="nav-btn p-3" data-page="page-streak">
+                    <ion-icon name="flame-outline" class="text-3xl text-gray-500 dark:text-gray-400"></ion-icon>
+                </button>
+                <!-- Nút 5: Lịch -->
+                <button class="nav-btn p-3" data-page="page-calendar">
+                    <ion-icon name="calendar-outline" class="text-3xl text-gray-500 dark:text-gray-400"></ion-icon>
+                </button>
+                <!-- Nút 6: Cài Đặt -->
+                <button class="nav-btn p-3" data-page="page-settings">
+                    <ion-icon name="settings-outline" class="text-3xl text-gray-500 dark:text-gray-400"></ion-icon>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- 
+        MODALS (Các cửa sổ bật lên)
+    -->
+
+    <!-- Modal 1: Hoàn thành Thử Thách -->
+    <div id="challenge-complete-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+        <div class="celebration-modal-content bg-white dark:bg-gray-800 p-8 rounded-lg shadow-2xl text-center relative max-w-sm mx-auto">
+            <span class="text-6xl mb-4 block animate-bounce">🎉</span>
+            <h2 class="text-3xl font-bold text-green-500 mb-3">Tuyệt vời!</h2>
+            <p id="challenge-complete-message" class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                Bạn vừa hoàn thành thử thách và tiết kiệm được 100,000 VNĐ!
+            </p>
+            <button id="close-modal-button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">
+                Tiếp tục nào!
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal 2: Hoàn thành Quỹ Tiết Kiệm -->
+    <div id="goal-complete-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+        <div class="celebration-modal-content bg-white dark:bg-gray-800 p-8 rounded-lg shadow-2xl text-center relative max-w-sm mx-auto">
+            <span class="text-6xl mb-4 block animate-bounce">🏆</span>
+            <h2 class="text-3xl font-bold text-yellow-500 mb-3">XUẤT SẮC!</h2>
+            <p id="goal-complete-message" class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                Bạn đã hoàn thành mục tiêu tiết kiệm 5,000,000 VNĐ!
+            </p>
+            <button id="close-goal-modal-button" class="bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg text-lg">
+                Tuyệt!
+            </button>
+        </div>
+    </div>
+    
+    <!-- Modal 3: XÁC NHẬN (Hủy/Xóa) -->
+    <div id="confirmation-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+        <div class="celebration-modal-content bg-white dark:bg-gray-800 p-6 rounded-lg shadow-2xl text-left max-w-sm mx-auto">
+            <h2 id="confirm-title" class="text-2xl font-bold text-gray-900 dark:text-white mb-3">Bạn có chắc không?</h2>
+            <p id="confirm-message" class="text-md text-gray-600 dark:text-gray-300 mb-6">
+                Hành động này không thể hoàn tác.
+            </p>
+            <div class="flex justify-end space-x-3">
+                <button id="confirm-cancel-button" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg">
+                    Hủy
+                </button>
+                <button id="confirm-danger-button" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg">
+                    Xác nhận
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: THÊM/SỬA SỰ KIỆN TKB (Nâng cấp) -->
+    <div id="event-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+        <div class="celebration-modal-content bg-white dark:bg-gray-800 p-6 rounded-lg shadow-2xl text-left max-w-sm mx-auto w-full">
+            <h2 id="event-modal-title" class="text-2xl font-bold text-gray-900 dark:text-white mb-4">Thêm Sự Kiện</h2>
+            <input type="hidden" id="event-id-input">
+            <div class="space-y-4">
+                <div>
+                    <label for="event-text" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Nội dung</label>
+                    <textarea id="event-text" rows="2"
+                        class="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                </div>
+                <div>
+                    <label for="event-time" class="block text-sm font-medium text-gray-700 dark:text-gray-300">Thời gian</label>
+                    <input type="time" id="event-time" class="mt-1 block w-full px-3 py-2 bg-gray-50 dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 dark:text-gray-300">Icon</label>
+                    <input type="hidden" id="event-icon-input" value="ellipse-outline">
+                    <div id="icon-selection" class="mt-2 grid grid-cols-6 gap-2">
+                        <!-- JS chèn các nút icon -->
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-between mt-6 space-x-3">
+                <button id="event-delete-button" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg">
+                    Xóa
+                </button>
+                <div>
+                    <button id="event-cancel-button" class="bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-4 rounded-lg">
+                        Hủy
+                    </button>
+                    <button id="event-save-button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">
+                        Lưu
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal 5: LÊN RANK -->
+    <div id="rank-up-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+        <div class="celebration-modal-content bg-white dark:bg-gray-800 p-8 rounded-lg shadow-2xl text-center relative max-w-sm mx-auto">
+            <div id="rank-up-icon" class="mb-4">
+                 <!-- JS chèn -->
+            </div>
+            <h2 class="text-3xl font-bold mb-3">LÊN RANK!</h2>
+            <p id="rank-up-message" class="text-lg text-gray-700 dark:text-gray-300 mb-6">
+                Chúc mừng! Bạn đã đạt rank Vàng!
+            </p>
+            <button id="close-rank-up-modal-button" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">
+                Tuyệt vời!
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal 6: CHI TIẾT NGÀY (Mới) -->
+    <div id="day-details-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+        <div class="celebration-modal-content bg-white dark:bg-gray-800 p-6 rounded-lg shadow-2xl text-left max-w-sm mx-auto w-full">
+            <div class="flex justify-between items-center mb-4">
+                <h2 id="day-details-title" class="text-2xl font-bold text-gray-900 dark:text-white">Chi tiết ngày</h2>
+                <button id="day-details-close-btn" class="p-1 rounded-full hover:bg-gray-200 dark:hover:bg-gray-700">
+                    <ion-icon name="close" class="text-2xl"></ion-icon>
+                </button>
+            </div>
+            <div id="day-details-list" class="space-y-3 max-h-64 overflow-y-auto mb-6">
+                <!-- JS chèn danh sách sự kiện -->
+                <p class="text-gray-500 dark:text-gray-400 italic">Không có sự kiện nào cho ngày này.</p>
+            </div>
+            <button id="day-details-add-btn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg">
+                Thêm Sự Kiện Mới
+            </button>
+        </div>
+    </div>
+
+
+    <!-- 
+        JAVASCRIPT
+    -->
+    <script>
+        // === PWA Service Worker (Để chạy Offline) ===
+        if ('serviceWorker' in navigator) {
+            // Sử dụng một Service Worker 'inline' để tránh lỗi file riêng
+            const swContent = `
+                const CACHE_NAME = 'savings-app-cache-v1';
+                const urlsToCache = [
+                    '/', // Phải có để cache trang chính
+                    'https://cdn.tailwindcss.com',
+                    'https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js',
+                    'https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js',
+                    'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap',
+                    'https://fonts.gstatic.com/s/inter/v13/UcC73FwrK3iLTeHuS_hmBkaD2A.woff2' // Font
+                ];
+
+                self.addEventListener('install', event => {
+                    event.waitUntil(
+                        caches.open(CACHE_NAME)
+                            .then(cache => {
+                                const cachePromises = urlsToCache.map(url => {
+                                    return caches.open(CACHE_NAME).then(cache => {
+                                        // Sử dụng 'no-cors' cho tài nguyên bên ngoài
+                                        const request = new Request(url, { mode: 'no-cors' });
+                                        return fetch(request).then(response => {
+                                            if (!response.ok && response.status !== 0) {
+                                                console.warn('SW: Failed to cache (no-cors):', url);
+                                            }
+                                            return cache.put(request, response.clone());
+                                        }).catch(err => {
+                                            console.warn('SW: Error caching (no-cors):', url, err);
+                                        });
+                                    });
+                                });
+                                // Cache trang chính (/) với 'cors'
+                                cachePromises.push(
+                                    caches.open(CACHE_NAME).then(cache => {
+                                        return fetch(new Request('/', { mode: 'cors' }))
+                                            .then(response => cache.put('/', response));
+                                    })
+                                );
+                                
+                                return Promise.all(cachePromises);
+                            })
+                    );
+                });
+
+                self.addEventListener('fetch', event => {
+                    // Bỏ qua các request không phải GET
+                    if (event.request.method !== 'GET') {
+                        return;
+                    }
+
+                    event.respondWith(
+                        caches.match(event.request)
+                            .then(response => {
+                                if (response) {
+                                    return response;
+                                }
+                                return fetch(event.request).then(
+                                    response => {
+                                        if(!response || (response.status !== 200 && response.type !== 'opaque')) {
+                                            return response;
+                                        }
+                                        const responseToCache = response.clone();
+                                        caches.open(CACHE_NAME)
+                                            .then(cache => {
+                                                cache.put(event.request, responseToCache);
+                                            });
+                                        return response;
+                                    }
+                                ).catch(err => {
+                                    console.warn('SW: Fetch failed, trying cache for /', err);
+                                    return caches.match('/');
+                                });
+                            })
+                    );
+                });
+
+                self.addEventListener('activate', event => {
+                    const cacheWhitelist = [CACHE_NAME];
+                    event.waitUntil(
+                        caches.keys().then(cacheNames => {
+                            return Promise.all(
+                                cacheNames.map(cacheName => {
+                                    if (cacheWhitelist.indexOf(cacheName) === -1) {
+                                        return caches.delete(cacheName);
+                                    }
+                                })
+                            );
+                        })
+                    );
+                });
+            `;
+            const swBlob = new Blob([swContent], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            
+            navigator.serviceWorker.register(swUrl)
+                .then(registration => {
+                    console.log('ServiceWorker Đã đăng ký thành công:', registration.scope);
+                })
+                .catch(error => {
+                    console.log('ServiceWorker Đăng ký thất bại:', error);
+                });
+        }
+        // === Hết PWA ===
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // === DOM Elements ===
+            const pages = document.querySelectorAll('.page');
+            const navButtons = document.querySelectorAll('.nav-btn');
+            
+            // Trang 1: Setup
+            const setupForm = document.getElementById('setup-form');
+            const targetAmountInput = document.getElementById('targetAmount');
+            const endDateInput = document.getElementById('endDate');
+            const repeatGoalInput = document.getElementById('repeatGoal');
+            const goalActiveBlocker = document.getElementById('goal-active-blocker');
+            const cancelGoalButton = document.getElementById('cancel-goal-button');
+
+            // Trang 2: Progress
+            const progressContent = document.getElementById('progress-content');
+            const noGoalProgress = document.getElementById('no-goal-progress');
+            const progressCircle = document.getElementById('progress-circle');
+            const progressText = document.getElementById('progress-text');
+            const currentAmountDisplay = document.getElementById('current-amount-display');
+            const targetAmountDisplay = document.getElementById('target-amount-display');
+            const mainCountdown = document.getElementById('main-countdown');
+            const encouragementQuote = document.getElementById('encouragement-quote');
+            const upcomingRemindersSection = document.getElementById('upcoming-reminders-section');
+            const upcomingRemindersList = document.getElementById('upcoming-reminders-list');
+
+            // Trang 3: Challenges
+            const challengesContent = document.getElementById('challenges-content');
+            const noGoalChallenges = document.getElementById('no-goal-challenges');
+            const currentChallengeBox = document.getElementById('current-challenge-box');
+            const completedChallengesHistory = document.getElementById('completed-challenges-history');
+            const upcomingChallengesList = document.getElementById('upcoming-challenges-list');
+
+            // Trang 4: Streak
+            const rankBox = document.getElementById('rank-box');
+            const rankIconContainer = document.getElementById('rank-icon-container');
+            const rankName = document.getElementById('rank-name');
+            const streakCount = document.getElementById('streak-count');
+            const rankProgress = document.getElementById('rank-progress');
+            const streakButton = document.getElementById('streak-button');
+
+            // Trang 5: Calendar (TKB)
+            const calendarGrid = document.getElementById('calendar-grid');
+            const calendarMonthYear = document.getElementById('calendar-month-year');
+            const prevMonthBtn = document.getElementById('prev-month-btn');
+            const nextMonthBtn = document.getElementById('next-month-btn');
+            
+            // Trang 6: Settings
+            const darkModeToggle = document.getElementById('dark-mode-toggle');
+            const resetDataButton = document.getElementById('reset-data-button');
+
+            // Modals
+            const challengeCompleteModal = document.getElementById('challenge-complete-modal');
+            const challengeCompleteMessage = document.getElementById('challenge-complete-message');
+            const closeModalButton = document.getElementById('close-modal-button');
+            const goalCompleteModal = document.getElementById('goal-complete-modal');
+            const goalCompleteMessage = document.getElementById('goal-complete-message');
+            const closeGoalModalButton = document.getElementById('close-goal-modal-button');
+            const confirmationModal = document.getElementById('confirmation-modal');
+            const confirmTitle = document.getElementById('confirm-title');
+            const confirmMessage = document.getElementById('confirm-message');
+            const confirmCancelButton = document.getElementById('confirm-cancel-button');
+            const confirmDangerButton = document.getElementById('confirm-danger-button');
+            const rankUpModal = document.getElementById('rank-up-modal');
+            const rankUpIcon = document.getElementById('rank-up-icon');
+            const rankUpMessage = document.getElementById('rank-up-message');
+            const closeRankUpModalButton = document.getElementById('close-rank-up-modal-button');
+            
+            // Modals (TKB - Nâng cấp)
+            const eventModal = document.getElementById('event-modal');
+            const eventModalTitle = document.getElementById('event-modal-title');
+            const eventIdInput = document.getElementById('event-id-input');
+            const eventText = document.getElementById('event-text');
+            const eventTimeInput = document.getElementById('event-time'); // Mới
+            const iconSelection = document.getElementById('icon-selection'); // Mới
+            const eventIconInput = document.getElementById('event-icon-input'); // Mới
+            const eventDeleteButton = document.getElementById('event-delete-button');
+            const eventCancelButton = document.getElementById('event-cancel-button');
+            const eventSaveButton = document.getElementById('event-save-button');
+            
+            const dayDetailsModal = document.getElementById('day-details-modal'); // Mới
+            const dayDetailsTitle = document.getElementById('day-details-title'); // Mới
+            const dayDetailsList = document.getElementById('day-details-list'); // Mới
+            const dayDetailsAddBtn = document.getElementById('day-details-add-btn'); // Mới
+            const dayDetailsCloseBtn = document.getElementById('day-details-close-btn'); // Mới
+            
+            
+            // Hằng số và Biến trạng thái
+            const CIRCLE_CIRCUMFERENCE = 282.74;
+            let db;
+            let confirmAction = null; 
+            let mainCountdownInterval = null;
+            let calendarDate = new Date();
+            let selectedDate = null; // 'YYYY-MM-DD'
+
+            // Dữ liệu mẫu (Lời cổ vũ, Mẫu thử thách)
+            const ENCOURAGEMENTS = [
+                "Hành trình vạn dặm bắt đầu từ một bước chân.",
+                "Mỗi bước nhỏ hôm nay là một bước tiến lớn cho ngày mai!",
+                "Tiết kiệm là chì khóa của tự do tài chính.",
+                "Bạn đang làm rất tốt, hãy tiếp tục nhé!",
+                "Đừng xem thường những khoản nhỏ, tích tiểu thành đại.",
+                "Cố lên! Bạn sắp đạt được mục tiêu rồi!",
+                "Kỷ luật hôm nay, thành quả ngày mai."
+            ];
+            const CHALLENGE_TEMPLATES = [
+                "Thử thách 'Săn' sale: Mua đồ giảm giá và bỏ 100% số tiền tiết kiệm được vào đây.",
+                "Nhiệm vụ 24h: Không chi tiêu gì ngoài dự kiến trong 24 giờ tới.",
+                "Chiến dịch 'Tự nấu': Tự nấu bữa tối (thay vì ăn ngoài) và bỏ phần tiền đó vào quỹ.",
+                "Thanh lý đồ cũ: Bán một món đồ không dùng và đóng góp 50% số tiền thu được.",
+                "Hũ tiền lẻ: Thu gom toàn bộ tiền lẻ trong ví/nhà và cho vào đây.",
+                "Một ngày không cà phê: Nhịn một ly cà phê/trà sữa và chuyển tiền vào quỹ.",
+                "Hủy đăng ký: Hủy một dịch vụ đăng ký không cần thiết trong tháng này.",
+                "Đi bộ đi làm: Thử đi bộ hoặc xe bus (nếu có thể) và tiết kiệm tiền xăng.",
+                "Giờ vàng tiết kiệm: Chuyển ngay một khoản tiền (tùy tâm) vào quỹ ngay bây giờ!",
+                "Tìm kho báu: Tìm lại một tờ tiền 'bỏ quên' trong túi quần/áo cũ."
+            ];
+            
+            // Hệ thống Rank
+            const RANKS = [
+                { count: 0, name: 'Chưa có', icon: 'sparkles-outline', colorFrom: '#6b7280', colorTo: '#4b5563', next: 1 },
+                { count: 1, name: 'Bạc', icon: 'shield-outline', colorFrom: '#9ca3af', colorTo: '#6b7280', next: 11 },
+                { count: 11, name: 'Vàng', icon: 'shield-checkmark-outline', colorFrom: '#f59e0b', colorTo: '#d97706', next: 21 },
+                { count: 21, name: 'Bạch Kim', icon: 'trophy-outline', colorFrom: '#10b981', colorTo: '#059669', next: 51 },
+                { count: 51, name: 'Kim Cương', icon: 'diamond-outline', colorFrom: '#3b82f6', colorTo: '#2563eb', next: 101 },
+                { count: 101, name: 'Huyền Thoại', icon: 'star-outline', colorFrom: '#a855f7', colorTo: '#9333ea', next: 366 },
+                { count: 366, name: 'Thần Thoại', icon: 'flame', colorFrom: '#ef4444', colorTo: '#dc2626', next: Infinity }
+            ];
+            
+            // Icon cho TKB (Mới)
+            const EVENT_ICONS = ['ellipse-outline', 'book-outline', 'briefcase-outline', 'fitness-outline', 'fast-food-outline', 'car-outline', 'game-controller-outline', 'cash-outline', 'call-outline', 'chatbubbles-outline'];
+
+            // Cấu trúc dữ liệu Database
+            const defaultDB = {
+                currentGoal: {
+                    isActive: false,
+                    targetAmount: 0,
+                    currentAmount: 0,
+                    startDate: null,
+                    endDate: null,
+                    repeat: false,
+                    challenges: []
+                },
+                goalHistory: [],
+                settings: {
+                    darkMode: false
+                },
+                // Đổi tên từ calendarReminders sang calendarEvents (Nâng cấp)
+                calendarEvents: {}, // { 'YYYY-MM-DD': [{ id, text, time, icon }] }
+                streak: {
+                    count: 0,
+                    lastClickedDate: null, 
+                    rank: 'Chưa có'
+                }
+            };
+
+            // === HÀM KHỞI TẠO ===
+            function init() {
+                loadData();
+                setupEventListeners();
+                applySettings();
+                renderAll();
+                renderCalendar();
+                initIconPicker(); // Mới
+                
+                if (db.currentGoal.isActive) {
+                    showPage('page-progress');
+                    updateActiveNav('page-progress');
+                } else {
+                    showPage('page-setup');
+                    updateActiveNav('page-setup');
+                }
+                
+                endDateInput.min = new Date().toISOString().split('T')[0];
+            }
+
+            // === HÀM QUẢN LÝ DỮ LIỆU ===
+            function loadData() {
+                const data = localStorage.getItem('savingsAppDB');
+                if (data) {
+                    db = JSON.parse(data);
+                    
+                    // Nâng cấp DB: Chuyển đổi 'calendarReminders' cũ sang 'calendarEvents' mới
+                    if (db.calendarReminders && !db.calendarEvents) {
+                        // Chuyển đổi dữ liệu cũ (chỉ có text) sang cấu trúc mới
+                        db.calendarEvents = {};
+                        for (const date in db.calendarReminders) {
+                            db.calendarEvents[date] = db.calendarReminders[date].map(reminder => ({
+                                id: reminder.id,
+                                text: reminder.text,
+                                time: '', // Thêm trường time
+                                icon: 'ellipse-outline' // Thêm trường icon
+                            }));
+                        }
+                        delete db.calendarReminders; // Xóa key cũ
+                    }
+                    
+                    // Đảm bảo cấu trúc db luôn đúng
+                    if (!db.calendarEvents) db.calendarEvents = {};
+                    if (!db.streak) db.streak = { ...defaultDB.streak };
+                    
+                } else {
+                    db = JSON.parse(JSON.stringify(defaultDB)); // Deep copy
+                }
+            }
+
+            function saveData() {
+                localStorage.setItem('savingsAppDB', JSON.stringify(db));
+            }
+
+            // === HÀM HIỂN THỊ (RENDER) ===
+
+            function renderAll() {
+                renderSetupPage();
+                renderProgressPage();
+                renderChallengesPage();
+                renderStreakPage();
+            }
+
+            // 1. Render trang Setup
+            function renderSetupPage() {
+                if (db.currentGoal.isActive) {
+                    goalActiveBlocker.classList.remove('hidden');
+                    setupForm.classList.add('hidden');
+                } else {
+                    goalActiveBlocker.classList.add('hidden');
+                    setupForm.classList.remove('hidden');
+                    targetAmountInput.value = '';
+                    endDateInput.value = '';
+                    repeatGoalInput.checked = false;
+                }
+            }
+            
+            // 2. Render trang Tiến độ
+            function renderProgressPage() {
+                if (mainCountdownInterval) clearInterval(mainCountdownInterval);
+
+                if (db.currentGoal.isActive) {
+                    const goal = db.currentGoal;
+                    progressContent.classList.remove('hidden');
+                    noGoalProgress.classList.add('hidden');
+
+                    const percent = Math.min(100, Math.floor((goal.currentAmount / goal.targetAmount) * 100));
+                    const offset = CIRCLE_CIRCUMFERENCE - (percent / 100) * CIRCLE_CIRCUMFERENCE;
+
+                    progressCircle.style.strokeDashoffset = offset;
+                    progressText.textContent = `${percent}%`;
+
+                    if (percent === 100) {
+                        progressCircle.classList.remove('text-indigo-500');
+                        progressCircle.classList.add('text-green-500');
+                    } else {
+                        progressCircle.classList.add('text-indigo-500');
+                        progressCircle.classList.remove('text-green-500');
+                    }
+
+                    currentAmountDisplay.textContent = formatCurrency(goal.currentAmount);
+                    targetAmountDisplay.textContent = formatCurrency(goal.targetAmount);
+                    
+                    updateMainCountdown();
+                    mainCountdownInterval = setInterval(updateMainCountdown, 1000);
+                    
+                    renderUpcomingEvents(); // Nâng cấp
+
+                } else {
+                    progressContent.classList.add('hidden');
+                    noGoalProgress.classList.remove('hidden');
+                    mainCountdown.innerHTML = `<span>-- ngày --:--:--</span>`;
+                }
+            }
+
+            // 3. Render trang Thử thách
+            function renderChallengesPage() {
+                if (!db.currentGoal.isActive) {
+                    challengesContent.classList.add('hidden');
+                    noGoalChallenges.classList.remove('hidden');
+                    return;
+                }
+
+                challengesContent.classList.remove('hidden');
+                noGoalChallenges.classList.add('hidden');
+
+                const goal = db.currentGoal;
+                const activeChallenge = goal.challenges.find(c => !c.completed);
+                const completedChallenges = goal.challenges.filter(c => c.completed);
+                const upcomingChallenges = goal.challenges.filter(c => !c.completed);
+
+                // 1. Render thử thách hiện tại
+                if (activeChallenge) {
+                    const daysLeft = getDaysRemaining(activeChallenge.deadline);
+                    let deadlineText;
+                    let deadlineColorClass = 'text-gray-500 dark:text-gray-400';
+
+                    if (daysLeft < 0) {
+                        deadlineText = `Quá hạn!`;
+                        deadlineColorClass = 'text-red-600 dark:text-red-400 deadline-urgent';
+                    } else if (daysLeft === 0) {
+                        deadlineText = `Hôm nay!`;
+                        deadlineColorClass = 'text-red-500 dark:text-red-400 font-bold';
+                    } else if (daysLeft <= 3) {
+                        deadlineText = `Còn ${daysLeft} ngày`;
+                        deadlineColorClass = 'text-yellow-500 dark:text-yellow-400 font-bold';
+                    } else {
+                        deadlineText = `Còn ${daysLeft} ngày`;
+                    }
+                    
+                    currentChallengeBox.innerHTML = `
+                        <div class="flex justify-between items-start mb-2">
+                            <p class="text-lg font-medium pr-4">${activeChallenge.text}</p>
+                            <span class="text-sm font-medium ${deadlineColorClass} flex-shrink-0 flex items-center">
+                                <ion-icon name="time-outline" class="mr-1"></ion-icon>
+                                ${deadlineText}
+                            </span>
+                        </div>
+                        <p class="text-2xl font-bold text-green-500 mb-4">+ ${formatCurrency(activeChallenge.amount)} VNĐ</p>
+                        <button data-id="${activeChallenge.id}" 
+                                class="complete-challenge-btn w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-5 rounded-lg transition-transform transform hover:scale-105">
+                            Hoàn Thành
+                        </button>
+                    `;
+                } else {
+                    currentChallengeBox.innerHTML = `
+                        <p class="text-lg font-medium text-center text-green-500">
+                            🎉 Chúc mừng! Bạn đã hoàn thành tất cả thử thách!
+                        </p>
+                    `;
+                }
+
+                // 2. Render lịch sử
+                if (completedChallenges.length > 0) {
+                    completedChallengesHistory.innerHTML = completedChallenges.slice().reverse().map(c => `
+                        <div class="bg-gray-100 dark:bg-gray-800 p-3 rounded-lg flex justify-between items-center opacity-70">
+                            <span class="line-through text-gray-500 dark:text-gray-400">${c.text}</span>
+                            <span class="font-semibold text-green-600 dark:text-green-400 text-sm">+ ${formatCurrency(c.amount)}</span>
+                        </div>
+                    `).join('');
+                } else {
+                    completedChallengesHistory.innerHTML = `<p class="text-gray-500 dark:text-gray-400 italic">Chưa hoàn thành thử thách nào...</p>`;
+                }
+
+                // 3. Render sắp tới
+                if (upcomingChallenges.length > 1) {
+                    upcomingChallengesList.innerHTML = upcomingChallenges.slice(1).map(c => `
+                        <div class="bg-gray-100 dark:bg-gray-800 p-3 rounded-lg challenge-locked flex justify-between items-center">
+                            <span class="flex items-center">
+                                <ion-icon name="lock-closed-outline" class="mr-2"></ion-icon>
+                                <span>${c.text} (+ ${formatCurrency(c.amount)})</span>
+                            </span>
+                            <span class="text-xs text-gray-500 dark:text-gray-400">${formatDate(c.deadline)}</span>
+                        </div>
+                    `).join('');
+                } else {
+                    upcomingChallengesList.innerHTML = `<p class="text-gray-500 dark:text-gray-400 italic">Không còn thử thách nào...</p>`;
+                }
+            }
+            
+            // 4. Render Trang Chuỗi
+            function renderStreakPage() {
+                checkStreakStatus(); 
+
+                const count = db.streak.count;
+                const rankInfo = getRank(count);
+                
+                rankBox.style.setProperty('--tw-color-from', rankInfo.colorFrom);
+                rankBox.style.setProperty('--tw-color-to', rankInfo.colorTo);
+                
+                rankIconContainer.innerHTML = `<ion-icon name="${rankInfo.icon}" class="text-8xl rank-icon-animate"></ion-icon>`;
+                rankName.textContent = rankInfo.name;
+                streakCount.textContent = count;
+                
+                if(rankInfo.next !== Infinity) {
+                    rankProgress.textContent = `Chuỗi tiếp theo: ${rankInfo.next} ngày`;
+                } else {
+                    rankProgress.textContent = `Bạn đã đạt rank tối đa!`;
+                }
+
+                // Cập nhật nút
+                const today = new Date().toISOString().split('T')[0];
+                if (db.streak.lastClickedDate === today) {
+                    streakButton.disabled = true;
+                    streakButton.innerHTML = `<ion-icon name="checkmark-circle" class="mr-2"></ion-icon> Đã giữ chuỗi hôm nay`;
+                } else {
+                    streakButton.disabled = false;
+                    streakButton.innerHTML = `<ion-icon name="flame" class="mr-2"></ion-icon> Giữ Chuỗi!`;
+                }
+            }
+            
+            // 5. Render Lịch (Nâng cấp TKB)
+            function renderCalendar() {
+                calendarDate.setDate(1);
+                const month = calendarDate.getMonth();
+                const year = calendarDate.getFullYear();
+
+                calendarMonthYear.textContent = `Tháng ${month + 1}, ${year}`;
+                calendarGrid.innerHTML = '';
+
+                const firstDayIndex = calendarDate.getDay();
+                const daysInMonth = new Date(year, month + 1, 0).getDate();
+                const prevLastDay = new Date(year, month, 0).getDate();
+                const todayStr = new Date().toISOString().split('T')[0];
+
+                // 1. Ngày tháng trước
+                for (let i = firstDayIndex; i > 0; i--) {
+                    const day = prevLastDay - i + 1;
+                    calendarGrid.innerHTML += `<div class="calendar-day other-month"><span class="day-number">${day}</span></div>`;
+                }
+
+                // 2. Ngày tháng này
+                for (let i = 1; i <= daysInMonth; i++) {
+                    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(i).padStart(2, '0')}`;
+                    
+                    let classes = 'calendar-day cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700';
+                    let dayNumberClasses = 'day-number';
+                    if (dateStr === todayStr) {
+                         classes += ' today';
+                         dayNumberClasses += ' text-indigo-600 dark:text-indigo-400 font-bold';
+                    }
+                    
+                    // Lấy sự kiện và tạo HTML
+                    const events = (db.calendarEvents[dateStr] || []).sort((a,b) => a.time.localeCompare(b.time)); // Sắp xếp theo giờ
+                    let eventsHtml = events.map(e => `
+                        <div class="calendar-event-item text-gray-800 dark:text-gray-200 bg-indigo-100 dark:bg-indigo-900/50">
+                            <ion-icon name="${e.icon || 'ellipse-outline'}"></ion-icon>
+                            <span class="truncate">${e.text}</span>
+                        </div>
+                    `).join('<div class="h-1"></div>'); // Thêm khoảng cách nhỏ
+                    
+                    calendarGrid.innerHTML += `
+                        <div class="${classes}" data-date="${dateStr}">
+                            <span class="${dayNumberClasses}">${i}</span>
+                            <div class="mt-1 w-full space-y-1 overflow-hidden">
+                                ${eventsHtml}
+                            </div>
+                        </div>`;
+                }
+                
+                // 3. Ngày tháng sau
+                const lastDayIndex = new Date(year, month, daysInMonth).getDay();
+                const nextDays = (7 - lastDayIndex - 1 + 7) % 7; // Xử lý đúng
+                for(let i = 1; i <= nextDays; i++) {
+                     calendarGrid.innerHTML += `<div class="calendar-day other-month"><span class="day-number">${i}</span></div>`;
+                }
+            }
+            
+            
+            // 6. Render Nhắc nhở Sắp tới (Nâng cấp thành Sự kiện)
+            function renderUpcomingEvents() {
+                const events = getUpcomingEvents(5); // Nhắc trước 5 ngày
+                
+                if(events.length === 0) {
+                    upcomingRemindersSection.classList.add('hidden');
+                    return;
+                }
+                
+                upcomingRemindersSection.classList.remove('hidden');
+                upcomingRemindersList.innerHTML = events.map(e => {
+                    const daysLeft = getDaysRemaining(e.date);
+                    let dayText = daysLeft === 0 ? "(Hôm nay)" : `(${daysLeft} ngày nữa)`;
+                    return `
+                        <div class="bg-yellow-100 dark:bg-yellow-900/50 p-3 rounded-lg flex items-center">
+                            <ion-icon name="${e.icon || 'ellipse-outline'}" class="text-xl text-yellow-700 dark:text-yellow-300 mr-3"></ion-icon>
+                            <div>
+                                <p class="font-medium text-yellow-800 dark:text-yellow-200">${e.text}</p>
+                                <p class="text-sm text-yellow-600 dark:text-yellow-400">${formatDate(e.date)} ${e.time ? 'lúc ' + e.time : ''} ${dayText}</p>
+                            </div>
+                        </div>
+                    `
+                }).join('');
+            }
+            
+
+            // === HÀM XỬ LÝ SỰ KIỆN ===
+
+            function setupEventListeners() {
+                // Điều hướng
+                navButtons.forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const pageId = btn.dataset.page;
+                        showPage(pageId);
+                        updateActiveNav(pageId);
+                    });
+                });
+
+                // Các nút điều hướng nội tuyến
+                setupInlineNavListeners();
+
+                // Form
+                setupForm.addEventListener('submit', handleGoalSetup);
+                cancelGoalButton.addEventListener('click', () => {
+                    showConfirmationModal(
+                        'Hủy Quỹ Hiện Tại?',
+                        'Toàn bộ tiến độ của quỹ này sẽ bị mất. Bạn có muốn tiếp tục không?',
+                        handleCancelGoal
+                    );
+                });
+                
+                // Định dạng tiền tệ
+                targetAmountInput.addEventListener('input', formatCurrencyInput);
+
+                // Thử thách
+                challengesContent.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('complete-challenge-btn')) {
+                        const challengeId = e.target.dataset.id;
+                        handleCompleteChallenge(challengeId);
+                    }
+                });
+                
+                // Chuỗi
+                streakButton.addEventListener('click', handleStreakClick);
+
+                // Cài đặt
+                darkModeToggle.addEventListener('change', toggleDarkMode); 
+                resetDataButton.addEventListener('click', () => {
+                     showConfirmationModal(
+                        'Xóa Toàn Bộ Dữ Liệu?',
+                        'Hành động này sẽ xóa tất cả quỹ, lịch sử và cài đặt. Không thể hoàn tác!',
+                        handleResetData
+                    );
+                });
+
+                // Modals
+                closeModalButton.addEventListener('click', () => challengeCompleteModal.classList.add('hidden'));
+                closeGoalModalButton.addEventListener('click', () => goalCompleteModal.classList.add('hidden'));
+                closeRankUpModalButton.addEventListener('click', () => rankUpModal.classList.add('hidden'));
+                
+                confirmCancelButton.addEventListener('click', () => {
+                    confirmationModal.classList.add('hidden');
+                    confirmAction = null; 
+                });
+                confirmDangerButton.addEventListener('click', () => {
+                    if (typeof confirmAction === 'function') {
+                        confirmAction(); 
+                    }
+                    confirmationModal.classList.add('hidden');
+                    confirmAction = null;
+                });
+                
+                // Lịch (TKB) (Nâng cấp)
+                prevMonthBtn.addEventListener('click', () => {
+                    calendarDate.setMonth(calendarDate.getMonth() - 1);
+                    renderCalendar();
+                });
+                nextMonthBtn.addEventListener('click', () => {
+                    calendarDate.setMonth(calendarDate.getMonth() + 1);
+                    renderCalendar();
+                });
+                calendarGrid.addEventListener('click', (e) => {
+                    const dayEl = e.target.closest('.calendar-day');
+                    if (dayEl && !dayEl.classList.contains('other-month')) {
+                        selectedDate = dayEl.dataset.date;
+                        openDayDetailsModal(selectedDate);
+                    }
+                });
+                
+                // Modal Chi Tiết Ngày (Mới)
+                dayDetailsCloseBtn.addEventListener('click', () => dayDetailsModal.classList.add('hidden'));
+                dayDetailsAddBtn.addEventListener('click', () => {
+                    dayDetailsModal.classList.add('hidden');
+                    openEventModal(null); // Mở modal thêm mới
+                });
+                dayDetailsList.addEventListener('click', (e) => { // Click để sửa
+                    const eventEl = e.target.closest('.edit-event-btn');
+                    if(eventEl) {
+                        const eventId = eventEl.dataset.id;
+                        dayDetailsModal.classList.add('hidden');
+                        openEventModal(eventId);
+                    }
+                });
+                
+                // Modal Thêm/Sửa Sự Kiện (Nâng cấp)
+                eventCancelButton.addEventListener('click', () => eventModal.classList.add('hidden'));
+                eventSaveButton.addEventListener('click', handleSaveEvent);
+                eventDeleteButton.addEventListener('click', handleDeleteEvent);
+                
+                // Icon Picker (Mới)
+                iconSelection.addEventListener('click', (e) => {
+                    const button = e.target.closest('.icon-picker-button');
+                    if(button) {
+                        document.querySelectorAll('.icon-picker-button.selected').forEach(b => b.classList.remove('selected'));
+                        button.classList.add('selected');
+                        eventIconInput.value = button.dataset.icon;
+                    }
+                });
+            }
+
+            function setupInlineNavListeners() {
+                document.body.addEventListener('click', (e) => {
+                    let targetId = e.target.id;
+                    let page, nav;
+                    
+                    if (targetId === 'goto-progress-from-blocker') { page = 'page-progress'; nav = 'page-progress'; }
+                    else if (targetId === 'goto-challenges-from-blocker') { page = 'page-challenges'; nav = 'page-challenges'; }
+                    else if (targetId === 'goto-challenges-from-progress') { page = 'page-challenges'; nav = 'page-challenges'; }
+                    else if (targetId === 'goto-setup-from-progress') { page = 'page-setup'; nav = 'page-setup'; }
+                    else if (targetId === 'goto-setup-from-challenges') { page = 'page-setup'; nav = 'page-setup'; }
+
+                    if (page && nav) {
+                        showPage(page);
+                        updateActiveNav(nav);
+                    }
+                });
+            }
+
+            // Xử lý tạo quỹ
+            function handleGoalSetup(e) {
+                e.preventDefault();
+                const targetAmount = parseCurrency(targetAmountInput.value);
+                const endDate = endDateInput.value;
+                const repeat = repeatGoalInput.checked;
+                
+                if (targetAmount <= 0) {
+                    console.error("Số tiền phải lớn hơn 0");
+                    return;
+                }
+                const today = new Date().toISOString().split('T')[0];
+                if (endDate <= today) {
+                    console.error("Ngày kết thúc phải là một ngày trong tương lai");
+                    endDateInput.focus();
+                    return;
+                }
+
+                db.currentGoal = {
+                    isActive: true,
+                    targetAmount: targetAmount,
+                    currentAmount: 0,
+                    startDate: today,
+                    endDate: endDate,
+                    repeat: repeat,
+                    challenges: generateChallenges(targetAmount, today, endDate)
+                };
+
+                saveData();
+                renderAll();
+                showPage('page-progress'); 
+                updateActiveNav('page-progress');
+                updateEncouragement();
+            }
+
+            // Xử lý hủy quỹ
+            function handleCancelGoal() {
+                db.currentGoal = { ...defaultDB.currentGoal };
+                if (mainCountdownInterval) clearInterval(mainCountdownInterval);
+                saveData();
+                renderAll();
+                showPage('page-setup');
+                updateActiveNav('page-setup');
+            }
+            
+            // Xử lý reset toàn bộ
+            function handleResetData() {
+                db = JSON.parse(JSON.stringify(defaultDB)); // Deep copy
+                if (mainCountdownInterval) clearInterval(mainCountdownInterval);
+                saveData();
+                applySettings(); 
+                renderAll();
+                renderCalendar();
+                showPage('page-setup');
+                updateActiveNav('page-setup');
+            }
+
+            // Xử lý hoàn thành thử thách
+            function handleCompleteChallenge(challengeId) {
+                const goal = db.currentGoal;
+                const challenge = goal.challenges.find(c => c.id === challengeId);
+                if (!challenge || challenge.completed) return;
+
+                challenge.completed = true;
+                goal.currentAmount += challenge.amount;
+
+                challengeCompleteMessage.textContent = `Bạn vừa hoàn thành thử thách và tiết kiệm được ${formatCurrency(challenge.amount)} VNĐ!`;
+                challengeCompleteModal.classList.remove('hidden');
+
+                if (goal.currentAmount >= goal.targetAmount) {
+                    goal.currentAmount = goal.targetAmount;
+                    handleCompleteGoal();
+                } else {
+                    saveData();
+                    renderAll(); 
+                    updateEncouragement(); 
+                }
+            }
+
+            // Xử lý hoàn thành quỹ
+            function handleCompleteGoal() {
+                const goal = db.currentGoal;
+                if (!goal.isActive) return;
+
+                if (mainCountdownInterval) clearInterval(mainCountdownInterval);
+                
+                goalCompleteMessage.textContent = `Bạn đã hoàn thành mục tiêu tiết kiệm ${formatCurrency(goal.targetAmount)} VNĐ!`;
+                goalCompleteModal.classList.remove('hidden');
+                
+                db.goalHistory.push({ ...goal, completedDate: new Date().toISOString() });
+                
+                if (goal.repeat) {
+                    const newStartDate = new Date().toISOString().split('T')[0];
+                    const oldDuration = getDaysBetween(goal.startDate, goal.endDate);
+                    const newEndDate = new Date();
+                    newEndDate.setDate(newEndDate.getDate() + oldDuration);
+                    const newEndDateStr = newEndDate.toISOString().split('T')[0];
+                    
+                    db.currentGoal = {
+                        isActive: true,
+                        targetAmount: goal.targetAmount,
+                        currentAmount: 0,
+                        startDate: newStartDate,
+                        endDate: newEndDateStr,
+                        repeat: true,
+                        challenges: generateChallenges(goal.targetAmount, newStartDate, newEndDateStr)
+                    };
+                } else {
+                    db.currentGoal = { ...defaultDB.currentGoal };
+                }
+
+                saveData();
+                renderAll();
+            }
+            
+            // Xử lý Modal TKB (Nâng cấp)
+            function openDayDetailsModal(dateStr) {
+                selectedDate = dateStr; // Đảm bảo selectedDate được cập nhật
+                dayDetailsTitle.textContent = `Chi tiết ngày ${formatDate(dateStr)}`;
+                const events = (db.calendarEvents[dateStr] || []).sort((a,b) => a.time.localeCompare(b.time));
+                
+                if(events.length === 0) {
+                    dayDetailsList.innerHTML = `<p class="text-gray-500 dark:text-gray-400 italic">Không có sự kiện nào cho ngày này.</p>`;
+                } else {
+                    dayDetailsList.innerHTML = events.map(e => `
+                        <div class="bg-gray-100 dark:bg-gray-800 p-3 rounded-lg flex items-center justify-between cursor-pointer edit-event-btn" data-id="${e.id}">
+                            <div class="flex items-center">
+                                <ion-icon name="${e.icon}" class="text-xl text-indigo-600 dark:text-indigo-400 mr-3"></ion-icon>
+                                <div>
+                                    <p class="font-medium text-gray-800 dark:text-gray-200">${e.text}</p>
+                                    <p class="text-sm text-gray-500 dark:text-gray-400">${e.time || 'Cả ngày'}</p>
+                                </div>
+                            </div>
+                            <ion-icon name="chevron-forward-outline" class="text-gray-400"></ion-icon>
+                        </div>
+                    `).join('');
+                }
+                
+                dayDetailsModal.classList.remove('hidden');
+            }
+            
+            function openEventModal(eventId = null) {
+                // eventId = null -> Thêm mới
+                // eventId != null -> Sửa
+                
+                if (eventId) {
+                    eventModalTitle.textContent = 'Sửa Sự Kiện';
+                    // Phải tìm sự kiện trong DB (vì selectedDate có thể không đúng)
+                    let event, dateKey;
+                    for (const date in db.calendarEvents) {
+                        const found = db.calendarEvents[date].find(e => e.id === eventId);
+                        if (found) {
+                            event = found;
+                            dateKey = date;
+                            break;
+                        }
+                    }
+                    
+                    if(event) {
+                        selectedDate = dateKey; // Đặt lại ngày đang chọn
+                        eventIdInput.value = eventId;
+                        eventText.value = event.text;
+                        eventTimeInput.value = event.time;
+                        eventIconInput.value = event.icon || 'ellipse-outline';
+                        selectIcon(event.icon);
+                    }
+                    eventDeleteButton.classList.remove('hidden');
+                } else {
+                    // Thêm mới
+                    eventModalTitle.textContent = 'Thêm Sự Kiện';
+                    eventIdInput.value = ''; // ID rỗng
+                    eventText.value = '';
+                    eventTimeInput.value = '';
+                    eventIconInput.value = 'ellipse-outline';
+                    selectIcon('ellipse-outline');
+                    
+                    eventDeleteButton.classList.add('hidden');
+                }
+                eventModal.classList.remove('hidden');
+                eventText.focus();
+            }
+
+            function handleSaveEvent() {
+                const text = eventText.value.trim();
+                const time = eventTimeInput.value;
+                const icon = eventIconInput.value;
+                const id = eventIdInput.value;
+                
+                if (!text) return; // Không lưu nếu trống
+                if (!selectedDate) return; // Phải chọn ngày (đã được đặt khi mở modal)
+
+                if (!db.calendarEvents[selectedDate]) {
+                    db.calendarEvents[selectedDate] = [];
+                }
+
+                if (id) {
+                    // Sửa
+                    const event = db.calendarEvents[selectedDate].find(e => e.id === id);
+                    if (event) {
+                        event.text = text;
+                        event.time = time;
+                        event.icon = icon;
+                    }
+                } else {
+                    // Thêm mới
+                    const newEvent = {
+                        id: `e_${Date.now()}`,
+                        text: text,
+                        time: time,
+                        icon: icon
+                    };
+                    db.calendarEvents[selectedDate].push(newEvent);
+                }
+                
+                saveData();
+                renderCalendar();
+                renderUpcomingEvents(); // Cập nhật cả trang tiến độ
+                eventModal.classList.add('hidden');
+            }
+
+            function handleDeleteEvent() {
+                const id = eventIdInput.value;
+                if (!id || !selectedDate) return;
+                
+                // Lọc bỏ
+                db.calendarEvents[selectedDate] = db.calendarEvents[selectedDate].filter(e => e.id !== id);
+                
+                // Xóa key nếu rỗng
+                if(db.calendarEvents[selectedDate].length === 0) {
+                    delete db.calendarEvents[selectedDate];
+                }
+
+                saveData();
+                renderCalendar();
+                renderUpcomingEvents();
+                eventModal.classList.add('hidden');
+            }
+            
+            // Xử lý Chuỗi
+            function handleStreakClick() {
+                const today = new Date().toISOString().split('T')[0];
+                const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                
+                const oldRank = getRank(db.streak.count);
+
+                if (!db.streak.lastClickedDate || db.streak.lastClickedDate < yesterday) {
+                    db.streak.count = 1;
+                } else if (db.streak.lastClickedDate === yesterday) {
+                    db.streak.count++;
+                } else if (db.streak.lastClickedDate === today) {
+                    return;
+                }
+                
+                db.streak.lastClickedDate = today;
+                const newRank = getRank(db.streak.count);
+                db.streak.rank = newRank.name;
+
+                saveData();
+                renderStreakPage(); 
+
+                if (newRank.name !== oldRank.name) {
+                    showRankUpModal(newRank);
+                }
+            }
+            
+            function checkStreakStatus() {
+                const today = new Date().toISOString().split('T')[0];
+                const yesterday = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString().split('T')[0];
+                
+                if (db.streak.lastClickedDate && db.streak.lastClickedDate < yesterday) {
+                    db.streak.count = 0;
+                    db.streak.rank = 'Chưa có';
+                    saveData();
+                }
+            }
+            
+            function showRankUpModal(rankInfo) {
+                rankUpIcon.innerHTML = `<ion-icon name="${rankInfo.icon}" class="text-8xl animate-bounce" style="color: ${rankInfo.colorFrom};"></ion-icon>`;
+                rankUpMessage.textContent = `Chúc mừng! Bạn đã đạt rank ${rankInfo.name}!`;
+                rankUpModal.classList.remove('hidden');
+            }
+
+            // === HÀM CÀI ĐẶT ===
+            
+            function applySettings() {
+                if (db.settings.darkMode) {
+                    document.documentElement.classList.add('dark');
+                    darkModeToggle.checked = true;
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    darkModeToggle.checked = false;
+                }
+            }
+
+            function toggleDarkMode() {
+                db.settings.darkMode = darkModeToggle.checked;
+                applySettings();
+                saveData();
+            }
+
+            // === HÀM TIỆN ÍCH ===
+            
+            function initIconPicker() {
+                iconSelection.innerHTML = EVENT_ICONS.map(icon => `
+                    <button type="button" class="icon-picker-button p-2 rounded-lg bg-gray-100 dark:bg-gray-800" data-icon="${icon}">
+                        <ion-icon name="${icon}" class="text-2xl text-gray-700 dark:text-gray-300 pointer-events-none"></ion-icon>
+                    </button>
+                `).join('');
+                selectIcon('ellipse-outline'); // Chọn mặc định
+            }
+            
+            function selectIcon(iconName) {
+                document.querySelectorAll('.icon-picker-button.selected').forEach(b => b.classList.remove('selected'));
+                const button = document.querySelector(`.icon-picker-button[data-icon="${iconName}"]`);
+                if(button) {
+                    button.classList.add('selected');
+                    eventIconInput.value = iconName;
+                }
+            }
+
+            function showConfirmationModal(title, message, onConfirm) {
+                confirmTitle.textContent = title;
+                confirmMessage.textContent = message;
+                confirmAction = onConfirm;
+                confirmationModal.classList.remove('hidden');
+            }
+
+            function showPage(pageId) {
+                pages.forEach(page => {
+                    page.classList.toggle('hidden', page.id !== pageId);
+                });
+                
+                // Xử lý khi chuyển trang
+                if (pageId === 'page-progress' && db.currentGoal.isActive) {
+                    updateEncouragement();
+                    renderUpcomingEvents(); // Nâng cấp
+                    if (!mainCountdownInterval) {
+                        updateMainCountdown();
+                        mainCountdownInterval = setInterval(updateMainCountdown, 1000);
+                    }
+                } else if (pageId === 'page-streak') {
+                    renderStreakPage();
+                } else if (pageId === 'page-calendar') { // Nâng cấp
+                    renderCalendar(); // Luôn render lại lịch khi mở
+                } else {
+                    if (mainCountdownInterval && pageId !== 'page-progress') {
+                        clearInterval(mainCountdownInterval);
+                        mainCountdownInterval = null;
+                    }
+                }
+            }
+            
+            function updateActiveNav(activePageId) {
+                navButtons.forEach(btn => {
+                    const icon = btn.querySelector('ion-icon');
+                    const name = icon.getAttribute('name').replace('-outline', '');
+                    
+                    if (btn.dataset.page === activePageId) {
+                        icon.classList.add('text-indigo-600', 'dark:text-indigo-400');
+                        icon.classList.remove('text-gray-500', 'dark:text-gray-400');
+                        icon.setAttribute('name', name);
+                    } else {
+                        icon.classList.remove('text-indigo-600', 'dark:text-indigo-400');
+                        icon.classList.add('text-gray-500', 'dark:text-gray-400');
+                        icon.setAttribute('name', name + '-outline');
+                    }
+                });
+            }
+
+            function updateEncouragement() {
+                const randomIndex = Math.floor(Math.random() * ENCOURAGEMENTS.length);
+                encouragementQuote.textContent = ENCOURAGEMENTS[randomIndex];
+            }
+            
+            function formatCurrency(value) {
+                return new Intl.NumberFormat('vi-VN').format(value || 0);
+            }
+            
+            function parseCurrency(value) {
+                return Number(String(value).replace(/\./g, ''));
+            }
+
+            function formatCurrencyInput(e) {
+                let value = e.target.value;
+                let num = parseCurrency(value);
+                if (isNaN(num)) num = 0;
+                e.target.value = formatCurrency(num);
+            }
+
+            function generateChallenges(totalAmount, startDate, endDate) {
+                const numChallenges = 10;
+                const challenges = [];
+                let amounts = [];
+                let remainingAmount = totalAmount;
+                let weights = [];
+                let randomPool = 0;
+                
+                for(let i=0; i<numChallenges; i++) {
+                    let weight = Math.random() * 100 + 10; 
+                    weights.push(weight);
+                    randomPool += weight;
+                }
+                
+                for(let i=0; i < numChallenges - 1; i++) {
+                    let amount = Math.floor((weights[i] / randomPool) * totalAmount / 1000) * 1000;
+                    amounts.push(amount);
+                    remainingAmount -= amount;
+                }
+                amounts.push(remainingAmount);
+                
+                const start = new Date(startDate);
+                const totalDuration = getDaysBetween(startDate, endDate);
+                const timeInterval = Math.max(1, totalDuration / numChallenges);
+
+                for (let i = 0; i < numChallenges; i++) {
+                    const challengeId = `c_${Date.now()}_${i}`;
+                    const templateIndex = Math.floor(Math.random() * CHALLENGE_TEMPLATES.length);
+                    
+                    const challengeDeadlineDays = Math.ceil((i + 1) * timeInterval);
+                    const deadlineDate = new Date(start.getTime());
+                    deadlineDate.setDate(deadlineDate.getDate() + challengeDeadlineDays);
+
+                    challenges.push({
+                        id: challengeId,
+                        text: CHALLENGE_TEMPLATES[templateIndex],
+                        amount: amounts[i],
+                        completed: false,
+                        deadline: deadlineDate.toISOString().split('T')[0]
+                    });
+                }
+                return challenges;
+            }
+            
+            function updateMainCountdown() {
+                if (!db.currentGoal.isActive) {
+                    if (mainCountdownInterval) clearInterval(mainCountdownInterval);
+                    mainCountdownInterval = null;
+                    mainCountdown.innerHTML = `<span>-- ngày --:--:--</span>`;
+                    return;
+                }
+
+                const endDate = new Date(db.currentGoal.endDate);
+                endDate.setHours(23, 59, 59);
+                const now = new Date();
+                const diff = endDate.getTime() - now.getTime();
+
+                if (diff <= 0) {
+                    mainCountdown.innerHTML = `<span class="text-red-500 font-bold">Đã hết hạn!</span>`;
+                    if (mainCountdownInterval) clearInterval(mainCountdownInterval);
+                    mainCountdownInterval = null;
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+                mainCountdown.innerHTML = `
+                    <span class="font-bold text-indigo-600 dark:text-indigo-400">${days}</span> ngày 
+                    <span class="font-bold text-indigo-600 dark:text-indigo-400">${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}</span>
+                `;
+            }
+
+            // Lấy sự kiện sắp tới (Nâng cấp)
+            function getUpcomingEvents(daysInAdvance) {
+                let upcoming = [];
+                const today = new Date();
+                today.setHours(0,0,0,0);
+                
+                const limitDate = new Date(today);
+                limitDate.setDate(today.getDate() + daysInAdvance);
+
+                for (const dateStr in db.calendarEvents) {
+                    const eventDate = new Date(dateStr);
+                    eventDate.setHours(0,0,0,0); // Chuẩn hóa
+
+                    if (eventDate >= today && eventDate < limitDate) {
+                        db.calendarEvents[dateStr].forEach(e => {
+                            upcoming.push({ ...e, date: dateStr });
+                        });
+                    }
+                }
+                
+                // Sắp xếp theo ngày và giờ
+                upcoming.sort((a, b) => {
+                    const dateA = new Date(a.date);
+                    const dateB = new Date(b.date);
+                    if (dateA < dateB) return -1;
+                    if (dateA > dateB) return 1;
+                    // Nếu cùng ngày, sắp xếp theo giờ
+                    return (a.time || '23:59').localeCompare(b.time || '23:59');
+                });
+                return upcoming;
+            }
+
+            // Hàm tính ngày
+            function formatDate(dateString) {
+                const date = new Date(dateString);
+                return date.toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'UTC' });
+            }
+
+            function getDaysBetween(dateString1, dateString2) {
+                const d1 = new Date(dateString1);
+                const d2 = new Date(dateString2);
+                const diffTime = Math.abs(d2.getTime() - d1.getTime());
+                return Math.ceil(diffTime / (1000 * 60 * 60 * 24)); 
+            }
+            
+            function getDaysRemaining(deadlineString) {
+                const today = new Date();
+                const deadline = new Date(deadlineString);
+                
+                today.setHours(0, 0, 0, 0);
+                deadline.setHours(0, 0, 0, 0);
+                
+                const diffTime = deadline.getTime() - today.getTime();
+                return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            }
+            
+            // Lấy thông tin Rank
+            function getRank(count) {
+                let currentRank = RANKS[0];
+                for (let i = RANKS.length - 1; i >= 0; i--) {
+                    if (count >= RANKS[i].count) {
+                        currentRank = RANKS[i];
+                        break;
+                    }
+                }
+                return currentRank;
+            }
+
+            // === KHỞI CHẠY ===
+            init();
+        });
+    </script>
+</body>
+</html>
